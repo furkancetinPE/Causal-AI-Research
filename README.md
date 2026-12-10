@@ -9,6 +9,15 @@ Yöntem: **üreterek öğrenmek.** Her ders bir kavramı anlatır ve o kavramı 
 - [Müfredat](dersler/00-mufredat.md)
 - [Ders 1: Dil modeli nedir?](dersler/01-dil-modeli-nedir.md) · kod: [`kod/ders01_bigram.py`](kod/ders01_bigram.py)
 
+## Veri
+
+- `veri/shakespeare.txt`: Tiny Shakespeare (~1,1 MB, İngilizce, telifsiz)
+- `veri/nutuk.txt`: Nutuk'un sadeleştirilmiş baskısı (~1,5 MB, Türkçe). Baskının telif durumu net olmadığı için repoya konmuyor; yerelde tutulur.
+- Kendi metninizi eklemek için: `python kod\metin_temizle.py ham.txt veri\yeni.txt`
+
+Hangi metinle eğitileceği komutun sonundaki dosya adıyla seçilir:
+`python kod\ders01_bigram.py veri\nutuk.txt`
+
 ## Donanım
 
 Başlangıç: tek bir RTX 4050 Laptop GPU (6 GB VRAM). Tam 10 milyar token'lık eğitim gerekirse kısa süreli bulut GPU.
