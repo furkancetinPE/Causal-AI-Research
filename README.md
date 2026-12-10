@@ -13,7 +13,11 @@ Yöntem: **üreterek öğrenmek.** Her ders bir kavramı anlatır ve o kavramı 
 
 Başlangıç: tek bir RTX 4050 Laptop GPU (6 GB VRAM). Tam 10 milyar token'lık eğitim gerekirse kısa süreli bulut GPU.
 
-## Kurulum (Windows için WSL2 önerilir)
+## Kurulum
+
+Windows (Antigravity / PowerShell) için adım adım rehber: [dersler/kurulum-windows.md](dersler/kurulum-windows.md)
+
+Linux / WSL2:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
