@@ -6,3 +6,5 @@ data/
 input.txt
 log/
 veri/nutuk.txt
+.venv-causal/
+.pytest_cache/
