@@ -8,6 +8,7 @@ Yöntem: **üreterek öğrenmek.** Her ders bir kavramı anlatır ve o kavramı 
 
 - [Müfredat](dersler/00-mufredat.md)
 - [Ders 1: Dil modeli nedir?](dersler/01-dil-modeli-nedir.md) · kod: [`kod/ders01_bigram.py`](kod/ders01_bigram.py)
+- [Nedensel motor](causal/README.md): keşif, çıkarım, çürütme (CPU, DoWhy + causal-learn)
 
 ## Veri
 

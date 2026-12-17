@@ -1,0 +1,13 @@
+# Nedensel motor için kütüphaneler (Python 3.11-3.13 ile test edildi)
+dowhy>=0.14          # Uçtan uca nedensel çıkarım: modelle, tanımla, tahmin et, çürüt
+econml>=0.17         # Heterojen etki (DML, Causal Forest), DoWhy içinden de çağrılır
+causal-learn>=0.1.4  # Nedensel keşif: PC, FCI, GES, LiNGAM
+pandas>=2.2
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+networkx>=3.3
+openpyxl>=3.1        # Excel (.xlsx) okuma
+matplotlib>=3.9      # Grafik çizimi
+pytest>=8
