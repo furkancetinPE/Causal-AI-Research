@@ -38,3 +38,30 @@ def test_karistirici_unutulursa_sonuc_bozulur(df):
     g.remove_edge("mevsim", "kampanya")
     c = etki_tahmin_et(df, g, "kampanya", "satis", bootstrap=0)
     assert abs(c.etki - GERCEK_ETKI) > 1.0
+
+
+# --- E-ticaret A/B veri seti ---
+from motor.dag_testi import dag_test_et  # noqa: E402
+from ornekler import eticaret_ab  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def eticaret():
+    df, gercek = eticaret_ab.uret()
+    return df.drop(columns="musteri_id"), gercek
+
+
+def test_ab_deneyi_ve_dogru_dag_gercek_etkiyi_bulur(eticaret):
+    df, gercek = eticaret
+    ab = df.groupby("ucretsiz_kargo").harcama_30g.mean().diff().iloc[-1]
+    assert abs(ab - gercek["ucretsiz_kargo"]) < 4
+    c = etki_tahmin_et(df, eticaret_ab.gercek_grafik(), "sadakat_uyesi", "harcama_30g", bootstrap=0)
+    assert abs(c.etki - gercek["sadakat_uyesi"]) < 4
+
+
+def test_dag_testi_yanlis_dagi_yakalar(eticaret):
+    df, _ = eticaret
+    assert not any(t.cigniyor for t in dag_test_et(df, eticaret_ab.gercek_grafik()))
+    g = eticaret_ab.gercek_grafik()
+    g.remove_edge("onceki_90g_harcama", "sadakat_uyesi")
+    assert any(t.cigniyor for t in dag_test_et(df, g))

@@ -19,7 +19,7 @@ py -3.12 -m venv .venv-causal
 .\.venv-causal\Scripts\Activate.ps1
 pip install -r causal\requirements.txt
 cd causal
-pytest                       # 4 test, ~10 sn
+pytest                       # 6 test, ~10 sn
 python -m ornekler.c01_ilk_analiz
 ```
 
@@ -44,6 +44,9 @@ GPU gerekmez. Ayrı bir sanal ortam önerilir; PyTorch ortamına karışmasın.
 | `motor/hat.py` | Hepsi | Uçtan uca hat ve komut satırı |
 | `ornekler/sentetik.py` | Test | Gerçek etkisi bilinen (10.0) perakende verisi üretir |
 | `ornekler/c01_ilk_analiz.py` | Ders | Korelasyon, otomatik keşif, çürütmenin sınırı, uzman düzeltmesi |
+| `ornekler/eticaret_ab.py` | Veri | E-ticaret A/B deneyi (ücretsiz kargo) + gözlemsel sadakat programı, 20.000 müşteri |
+| `ornekler/c02_ab_deneyi.py` | Ders | Denge kontrolü, A/B etkisi, aracı hatası, doğru/yanlış DAG, DAG testi |
+| `motor/dag_testi.py` | Bağışıklık | DAG'ın bağımsızlık iddialarını veride test eder |
 | `testler/` | | pytest |
 
 ## Kendi verinle
